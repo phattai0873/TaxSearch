@@ -1,0 +1,198 @@
+<div
+  style="background: transparent; padding: var(--space-3xl) var(--space-xl); min-height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+
+  <!-- Decorative Elements for Hero -->
+  <div
+    style="position: absolute; top: 10%; left: 5%; width: 60px; height: 60px; border: 4px solid var(--color-tech-blue); transform: rotate(-15deg); z-index: 0;">
+  </div>
+  <div
+    style="position: absolute; top: 15%; right: 8%; width: 40px; height: 40px; background: var(--color-pastel-blue); border: 3px solid var(--color-black); border-radius: 50%; z-index: 0;">
+  </div>
+  <div
+    style="position: absolute; bottom: 20%; left: 10%; width: 80px; height: 80px; background: var(--color-tech-blue); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); opacity: 0.1; transform: rotate(10deg); z-index: 0;">
+  </div>
+  <div
+    style="position: absolute; top: 20%; right: 20%; font-size: 64px; opacity: 0.2; transform: rotate(15deg); user-select: none;">
+    ✨</div>
+
+  <!-- Hero Section -->
+  <section class="container-brutalist" style="max-width: 900px; text-align: center; position: relative; z-index: 1;">
+    <div style="display: inline-block; margin-bottom: var(--space-md); position: relative;">
+      <h1
+        style="font-size: 64px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: var(--color-dark-text); text-shadow: 4px 4px 0px rgba(0,0,0,0.1);">
+        Hệ Thống Tra Cứu Thuế <br>
+        <span
+          style="color: var(--color-tech-blue); -webkit-text-stroke: 2px var(--color-black); text-shadow: 4px 4px 0px var(--color-pastel-blue);">Thông
+          Minh</span>
+      </h1>
+      <!-- Underline decoration -->
+      <div
+        style="height: 8px; background: var(--color-pastel-blue); width: 100%; position: absolute; bottom: 10px; left: 0; z-index: -1; transform: rotate(-1deg);">
+      </div>
+    </div>
+
+    <p
+      style="font-size: 20px; line-height: 1.6; color: var(--color-body-text); max-width: 600px; margin: 0 auto var(--space-xl); font-weight: 500;">
+      Tra cứu nhanh chóng, chính xác thông tin thuế cá nhân và doanh nghiệp.
+      Hỗ trợ đa dạng phương thức tra cứu với công nghệ AI hiện đại.
+    </p>
+
+    <!-- Search Card -->
+    <div class="card-brutalist card-large"
+      style="max-width: 700px; margin: 0 auto; background: white; position: relative;">
+      <!-- Floating badge on card -->
+      <div
+        style="position: absolute; top: -15px; right: -15px; background: #FF4444; color: white; padding: 8px 16px; font-weight: 700; font-size: 12px; border: 3px solid var(--color-black); transform: rotate(5deg); box-shadow: 4px 4px 0px rgba(0,0,0,0.2);">
+        MỚI NHẤT 2025
+      </div>
+
+      <div
+        style="display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; color: var(--color-tech-blue); margin-bottom: var(--space-md); text-transform: uppercase; letter-spacing: 0.5px;">
+        <div class="icon-box"
+          style="width: 32px; height: 32px; background: var(--color-pastel-blue); border: 2px solid var(--color-black);">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--color-black)"
+            stroke-width="3" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        Tìm kiếm nhanh
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <input [(ngModel)]="quickSearchQuery" (keyup.enter)="quickSearch()"
+          placeholder="Nhập MST (10 số) hoặc CCCD (12 số)" class="input-brutalist" style="flex: 1; min-width: 200px;" />
+        <button (click)="quickSearch()" class="btn-brutalist btn-primary"
+          style="display: flex; align-items: center; gap: 8px;">
+          <span>Tra cứu</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"
+            style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--space-lg); text-align: center;">
+      <button (click)="navigateTo('/lookup/tax')" class="btn-brutalist btn-secondary" style="background: white;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"
+          style="width: 20px; height: 20px;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+        </svg>
+        Hoặc bắt đầu tra cứu chi tiết
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- Features Section -->
+<section style="background: var(--color-white); padding: var(--space-3xl) var(--space-xl);">
+  <div class="container-brutalist" style="max-width: 1200px;">
+    <h2
+      style="font-size: 40px; font-weight: 700; text-align: center; margin-bottom: var(--space-2xl); color: var(--color-dark-text);">
+      Các Chức Năng Chính
+    </h2>
+
+    <div class="grid-2" style="gap: var(--space-lg);">
+      <!-- Card 1: Tra cứu Thuế -->
+      <div (click)="navigateTo('/lookup/tax')" class="card-brutalist" style="cursor: pointer;">
+        <div style="display: flex; align-items: flex-start; gap: var(--space-md);">
+          <div class="icon-box icon-box-large icon-box-pastel">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="3" style="width: 32px; height: 32px; stroke: var(--color-tech-blue);">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+          <div style="flex: 1;">
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+              Tra cứu Thuế
+            </h3>
+            <p style="font-size: 16px; line-height: 1.5; color: var(--color-light-text); margin-bottom: 16px;">
+              Tra cứu thông tin cá nhân và doanh nghiệp theo CCCD hoặc Mã số thuế. Hỗ trợ chatbot AI thông minh.
+            </p>
+            <span
+              style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--color-tech-blue);">
+              Truy cập ngay <span style="font-size: 20px;">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Tra cứu Hành chính -->
+      <div (click)="navigateTo('/lookup/admin')" class="card-brutalist" style="cursor: pointer;">
+        <div style="display: flex; align-items: flex-start; gap: var(--space-md);">
+          <div class="icon-box icon-box-large icon-box-pastel">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="3" style="width: 32px; height: 32px; stroke: var(--color-tech-blue);">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 21v-8.25M5.25 21v-8.25M18.75 21v-8.25M3 9.75l9-6 9 6" />
+            </svg>
+          </div>
+          <div style="flex: 1;">
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+              Tra cứu Hành chính
+            </h3>
+            <p style="font-size: 16px; line-height: 1.5; color: var(--color-light-text); margin-bottom: 16px;">
+              Tra cứu thông tin hành chính, đơn vị hành chính theo địa phương và khu vực.
+            </p>
+            <span
+              style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--color-tech-blue);">
+              Truy cập ngay <span style="font-size: 20px;">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Tra cứu Bản đồ -->
+      <div (click)="navigateTo('/lookup/coordinate')" class="card-brutalist" style="cursor: pointer;">
+        <div style="display: flex; align-items: flex-start; gap: var(--space-md);">
+          <div class="icon-box icon-box-large icon-box-pastel">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="3" style="width: 32px; height: 32px; stroke: var(--color-tech-blue);">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.159.69.159 1.006 0z" />
+            </svg>
+          </div>
+          <div style="flex: 1;">
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+              Tra cứu Bản đồ
+            </h3>
+            <p style="font-size: 16px; line-height: 1.5; color: var(--color-light-text); margin-bottom: 16px;">
+              Tra cứu thông tin dựa trên tọa độ địa lý, xác định vị trí chính xác trên bản đồ.
+            </p>
+            <span
+              style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--color-tech-blue);">
+              Truy cập ngay <span style="font-size: 20px;">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Tin tức Chính sách -->
+      <div (click)="navigateTo('/news')" class="card-brutalist" style="cursor: pointer;">
+        <div style="display: flex; align-items: flex-start; gap: var(--space-md);">
+          <div class="icon-box icon-box-large icon-box-pastel">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="3" style="width: 32px; height: 32px; stroke: var(--color-tech-blue);">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" />
+            </svg>
+          </div>
+          <div style="flex: 1;">
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+              Tin tức Chính sách
+            </h3>
+            <p style="font-size: 16px; line-height: 1.5; color: var(--color-light-text); margin-bottom: 16px;">
+              Cập nhật tin tức, chính sách thuế mới nhất, hướng dẫn và thông báo quan trọng.
+            </p>
+            <span
+              style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--color-tech-blue);">
+              Truy cập ngay <span style="font-size: 20px;">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

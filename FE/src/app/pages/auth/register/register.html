@@ -1,0 +1,134 @@
+<div
+  style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--color-pastel-blue); padding: var(--space-md);">
+  <div style="width: 100%; max-width: 900px; display: flex; flex-direction: row; min-height: 500px;">
+
+    <!-- Register Prompt Card -->
+    <div class="card-brutalist"
+      style="flex: 1; background: var(--color-tech-blue); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden;">
+      <div style="position: relative; z-index: 10;">
+        <h2 style="font-size: 40px; font-weight: 700; margin-bottom: 16px; color: white;">
+          Xin chào<br>bạn mới
+        </h2>
+        <p style="font-size: 16px; margin-bottom: var(--space-lg); max-width: 250px; opacity: 0.9; line-height: 1.6;">
+          Nếu bạn đã có tài khoản, đăng nhập ngay để tiếp tục!
+        </p>
+        <a routerLink="/auth/login" class="btn-brutalist"
+          style="background: white; color: var(--color-tech-blue); border-color: white;">
+          Đăng nhập
+        </a>
+      </div>
+    </div>
+
+    <!-- Register Form Card -->
+    <div class="card-brutalist card-large"
+      style="flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative;">
+      <div style="text-align: center; margin-bottom: var(--space-lg);">
+        <h2 style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+          Đăng ký
+        </h2>
+        <p style="font-size: 16px; color: var(--color-light-text);">
+          Tạo tài khoản mới
+        </p>
+      </div>
+
+      <form (ngSubmit)="register()" style="display: flex; flex-direction: column; gap: var(--space-md);">
+
+        <!-- User Type Selection -->
+        <div>
+          <label
+            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            Loại tài khoản
+          </label>
+          <div style="display: flex; gap: 16px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="radio" [(ngModel)]="userType" name="userType" value="Personal"
+                style="width: 20px; height: 20px;">
+              <span style="font-weight: 500;">Cá nhân</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="radio" [(ngModel)]="userType" name="userType" value="Business"
+                style="width: 20px; height: 20px;">
+              <span style="font-weight: 500;">Doanh nghiệp</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            Tên người dùng
+          </label>
+          <input type="text" [(ngModel)]="username" name="username" class="input-brutalist"
+            placeholder="Nhập tên của bạn" required>
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            {{ userType === 'Business' ? 'Tên doanh nghiệp' : 'Họ và tên' }}
+          </label>
+          <input type="text" [(ngModel)]="fullName" name="fullName" class="input-brutalist"
+            [placeholder]="userType === 'Business' ? 'Nhập tên doanh nghiệp' : 'Nhập họ và tên'" required>
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            {{ userType === 'Business' ? 'Ngày thành lập' : 'Ngày sinh' }}
+          </label>
+          <input type="date" [(ngModel)]="dateOfBirth" name="dateOfBirth" class="input-brutalist" required>
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            Email
+          </label>
+          <input type="email" [(ngModel)]="email" name="email" class="input-brutalist" placeholder="Nhập email của bạn"
+            required>
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            Mật khẩu
+          </label>
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password"
+            class="input-brutalist" placeholder="Tạo mật khẩu" required>
+        </div>
+
+        <div>
+          <label
+            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+            Xác nhận mật khẩu
+          </label>
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="confirmPassword" name="confirmPassword"
+            class="input-brutalist" placeholder="Nhập lại mật khẩu" required>
+        </div>
+
+        <button type="submit" [disabled]="loading" class="btn-brutalist btn-primary"
+          style="margin-top: var(--space-sm);">
+          {{ loading ? 'Đang xử lý...' : 'Đăng ký' }}
+        </button>
+
+        <div *ngIf="error"
+          style="padding: 16px; background: #FFE5E5; border: 3px solid #FF4444; border-radius: var(--radius-sm); color: #FF4444; text-align: center; font-weight: 600; font-size: 14px;">
+          {{ error }}
+        </div>
+
+        <div *ngIf="success"
+          style="padding: 16px; background: #E5FFE5; border: 3px solid #00A86B; border-radius: var(--radius-sm); color: #00A86B; text-align: center; font-weight: 600; font-size: 14px;">
+          {{ success }}
+        </div>
+      </form>
+
+      <div style="position: absolute; bottom: var(--space-lg); left: 0; right: 0; text-align: center;">
+        <a routerLink="/home"
+          style="font-size: 14px; color: var(--color-light-text); font-weight: 600; text-decoration: none;">
+          Tiếp tục không đăng nhập →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

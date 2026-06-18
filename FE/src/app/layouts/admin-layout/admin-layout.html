@@ -1,0 +1,211 @@
+<!-- Decorative Background -->
+<div
+  style="position: fixed; top: 0; left: 280px; width: calc(100% - 280px); height: 100%; pointer-events: none; z-index: 0; overflow: hidden;">
+  <!-- Grid Pattern -->
+  <div
+    style="position: absolute; width: 100%; height: 100%; background-image: radial-gradient(var(--color-neutral-gray) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.2;">
+  </div>
+
+  <!-- Floating Shapes -->
+  <div
+    style="position: absolute; top: 10%; right: 10%; width: 200px; height: 200px; background: var(--color-pastel-blue); border-radius: 50%; opacity: 0.08; filter: blur(60px);">
+  </div>
+  <div
+    style="position: absolute; bottom: 15%; left: 15%; width: 250px; height: 250px; background: var(--color-tech-blue); border-radius: 50%; opacity: 0.05; filter: blur(80px);">
+  </div>
+  <div
+    style="position: absolute; top: 30%; right: 25%; width: 80px; height: 80px; border: 3px solid var(--color-neutral-gray); transform: rotate(45deg); opacity: 0.15;">
+  </div>
+  <div
+    style="position: absolute; bottom: 25%; right: 15%; width: 50px; height: 50px; background: var(--color-tech-blue); opacity: 0.1; transform: rotate(-20deg);">
+  </div>
+  <div
+    style="position: absolute; top: 60%; left: 20%; width: 60px; height: 60px; border: 3px solid var(--color-pastel-blue); border-radius: 50%; opacity: 0.15;">
+  </div>
+</div>
+
+<div class="min-h-screen flex"
+  style="background: var(--color-bg-light); font-family: var(--font-family); position: relative;">
+  <!-- Sidebar -->
+  <aside
+    style="width: 280px; background: white; border-right: 3px solid var(--color-black); display: flex; flex-direction: column; position: fixed; height: 100%; z-index: 20;">
+    <div style="padding: 24px; border-bottom: 3px solid var(--color-black); background: var(--color-tech-blue);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="icon-box"
+          style="width: 40px; height: 40px; background: white; border: 2px solid black; display: flex; align-items: center; justify-content: center;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="black" stroke-width="2"
+            style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+        </div>
+        <div>
+          <h1 style="font-size: 20px; font-weight: 800; color: white; line-height: 1;">Admin Portal</h1>
+          <p style="font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 600; margin-top: 4px;">System Management
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <nav style="flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+      <a routerLink="/admin/dashboard" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div
+        style="margin-top: 16px; margin-bottom: 8px; padding-left: 16px; font-size: 12px; font-weight: 700; color: var(--color-light-text); text-transform: uppercase; letter-spacing: 1px;">
+        Quản lý dữ liệu</div>
+
+      <a routerLink="/admin/users" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+        </svg>
+        <span>Người dùng</span>
+      </a>
+      <a routerLink="/admin/personal-info" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <span>Thông tin Cá nhân</span>
+      </a>
+      <a routerLink="/admin/business-info" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+        </svg>
+        <span>Thông tin Doanh nghiệp</span>
+      </a>
+      <a routerLink="/admin/api-management" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+        </svg>
+        <span>Quản lý API</span>
+      </a>
+      <a routerLink="/admin/search-history" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Lịch sử tra cứu</span>
+      </a>
+      <a routerLink="/admin/update-requests" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+        </svg>
+        <span>Yêu cầu cập nhật</span>
+      </a>
+
+      <div
+        style="margin-top: 16px; margin-bottom: 8px; padding-left: 16px; font-size: 12px; font-weight: 700; color: var(--color-light-text); text-transform: uppercase; letter-spacing: 1px;">
+        Hệ thống</div>
+
+      <a routerLink="/admin/settings" routerLinkActive="active-link" class="nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px; flex-shrink: 0;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>Cài đặt</span>
+      </a>
+    </nav>
+
+    <div style="padding: 24px; border-top: 3px solid var(--color-black);">
+      <button (click)="logout()" class="btn-brutalist"
+        style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: #FF4444; color: white; border: 3px solid black; box-shadow: 4px 4px 0px rgba(0,0,0,0.2);">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          style="width: 20px; height: 20px;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+        </svg>
+        <span>Đăng xuất</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div style="flex: 1; margin-left: 280px; display: flex; flex-direction: column;">
+    <!-- Header -->
+    <header
+      style="background: white; border-bottom: 3px solid var(--color-black); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 0 rgba(0,0,0,0.05);">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <h2 style="font-size: 20px; font-weight: 700; color: var(--color-dark-text);">Tổng quan hệ thống</h2>
+        <div
+          style="background: var(--color-pastel-blue); border: 2px solid var(--color-black); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--color-tech-blue); text-transform: uppercase; letter-spacing: 0.5px;">
+          Admin Panel
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <!-- Notification Icon -->
+        <div
+          style="position: relative; width: 40px; height: 40px; border: 2px solid var(--color-black); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: white; cursor: pointer; transition: all 0.2s;"
+          onmouseover="this.style.background='var(--color-pastel-blue)'; this.style.transform='scale(1.05)'"
+          onmouseout="this.style.background='white'; this.style.transform='scale(1)'">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--color-tech-blue)"
+            stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+          </svg>
+          <!-- Notification Badge -->
+          <div
+            style="position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; background: #FF4444; border: 2px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white;">
+            3
+          </div>
+        </div>
+        <!-- User Avatar -->
+        <div
+          style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-pastel-blue); border: 2px solid var(--color-black); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--color-tech-blue); cursor: pointer; transition: all 0.2s;"
+          onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='4px 4px 0 rgba(0,0,0,0.2)'"
+          onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+          A
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main style="padding: 0;">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<style>
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    color: var(--color-dark-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .nav-link:hover:not(.active-link) {
+    background: var(--color-pastel-blue);
+    border: 2px solid var(--color-black);
+  }
+
+  .active-link {
+    background: var(--color-pastel-blue) !important;
+    border: 2px solid var(--color-black) !important;
+    color: var(--color-tech-blue) !important;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+  }
+</style>

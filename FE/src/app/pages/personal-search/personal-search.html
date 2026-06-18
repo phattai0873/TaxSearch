@@ -1,0 +1,260 @@
+<div style="padding: var(--space-xl); background: var(--color-bg-light); min-height: 100vh;">
+  <div class="container-brutalist" style="max-width: 1000px;">
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: var(--space-xl);">
+      <h2 style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+        Tra Cứu Thông Tin
+      </h2>
+      <p style="font-size: 16px; color: var(--color-body-text);">Tra cứu thông tin hành chính, thuế và pháp lý</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card-brutalist card-large">
+      <!-- Tabs -->
+      <div style="display: flex; gap: 16px; margin-bottom: var(--space-xl);">
+        <button (click)="activeTab = 'business'" [class.btn-primary]="activeTab === 'business'"
+          [class.btn-secondary]="activeTab !== 'business'" class="btn-brutalist"
+          style="flex: 1; padding: 20px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+          </svg>
+          Doanh nghiệp
+        </button>
+        <button (click)="activeTab = 'personal'" [class.btn-primary]="activeTab === 'personal'"
+          [class.btn-secondary]="activeTab !== 'personal'" class="btn-brutalist"
+          style="flex: 1; padding: 20px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          Cá nhân
+        </button>
+      </div>
+
+      <!-- Search Box -->
+      <div style="display: flex; gap: 16px; margin-bottom: var(--space-xl);">
+        <div style="flex: 1; position: relative;">
+          <div style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--color-body-text)"
+              stroke-width="2.5" style="width: 20px; height: 20px;">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+          <input [(ngModel)]="query" (keyup.enter)="onSearch()"
+            [placeholder]="activeTab === 'business' ? 'Nhập Mã số thuế doanh nghiệp' : 'Nhập Mã số thuế hoặc CCCD (12 số)'"
+            class="input-brutalist" style="padding-left: 56px; font-size: 18px;" />
+        </div>
+        <button (click)="onSearch()" [disabled]="loading" class="btn-brutalist btn-primary"
+          style="padding: 16px 40px; white-space: nowrap;">
+          Tra cứu
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="loading"
+        style="padding: var(--space-2xl); text-align: center; background: var(--color-pastel-blue); border-radius: var(--radius-md); border: 3px solid var(--color-tech-blue);">
+        <div
+          style="width: 48px; height: 48px; margin: 0 auto 16px; border: 5px solid var(--color-tech-blue); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite;">
+        </div>
+        <span style="font-size: 18px; font-weight: 600; color: var(--color-tech-blue);">Đang tìm kiếm...</span>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="error"
+        style="padding: var(--space-md); background: #FFE5E5; border: 3px solid #FF4444; border-radius: var(--radius-md); color: #FF4444; font-weight: 600; display: flex; align-items: center; gap: 12px;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#FF4444" stroke-width="2.5"
+          style="width: 24px; height: 24px;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+        <span>{{ error }}</span>
+      </div>
+
+      <!-- Results -->
+      <div *ngIf="result && !loading">
+        <!-- ID Badge -->
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg); padding-bottom: var(--space-md); border-bottom: 3px solid var(--color-neutral-gray);">
+          <div
+            style="display: inline-flex; align-items: center; gap: 12px; background: var(--color-pastel-blue); padding: 16px 24px; border-radius: var(--radius-md); border: 3px solid var(--color-tech-blue);">
+            <span style="font-weight: 700; color: var(--color-dark-text);">Mã số định danh:</span>
+            <span style="font-family: monospace; font-size: 18px; font-weight: 700; color: var(--color-tech-blue);">{{
+              result.data?.taxId }}</span>
+          </div>
+          <!-- Nút Cập nhật chỉ hiện khi đã đăng nhập và đúng loại tài khoản -->
+          <button *ngIf="!isEditing && canUpdate()" (click)="toggleEdit()" class="btn-brutalist btn-secondary"
+            style="padding: 12px 24px; display: flex; align-items: center; gap: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2" style="width: 18px; height: 18px;">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+            </svg>
+            Cập nhật
+          </button>
+        </div>
+
+        <!-- Form Fields Grid -->
+        <div class="grid-2" style="gap: var(--space-md);">
+          <!-- Row 1: Name & TaxID -->
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              {{ activeTab === 'business' ? 'Tên doanh nghiệp' : 'Họ và tên' }}
+            </label>
+            <input [(ngModel)]="editData.fullName" [disabled]="!isEditing" class="input-brutalist" />
+          </div>
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Mã số thuế
+            </label>
+            <input [(ngModel)]="editData.taxId" [disabled]="!isEditing" class="input-brutalist" />
+          </div>
+
+          <!-- Row 2: Address Details (House, Street) -->
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Số nhà
+            </label>
+            <input [(ngModel)]="editData.houseNumber" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="Số nhà, tổ, khóm..." />
+          </div>
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Đường
+            </label>
+            <input [(ngModel)]="editData.street" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="Tên đường..." />
+          </div>
+
+          <!-- Row 3: Ward & District -->
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Phường/Xã
+            </label>
+            <input [(ngModel)]="editData.ward" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="Phường hoặc Xã..." />
+          </div>
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Quận/Huyện
+            </label>
+            <input [(ngModel)]="editData.district" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="Quận hoặc Huyện..." />
+          </div>
+
+          <!-- Row 4: Province & Full Address -->
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Tỉnh/Thành phố
+            </label>
+            <input [(ngModel)]="editData.province" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="Tỉnh hoặc Thành phố..." />
+          </div>
+          <div style="grid-column: span 2;">
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Địa chỉ đầy đủ
+            </label>
+            <input [(ngModel)]="editData.address" [disabled]="!isEditing" class="input-brutalist" />
+          </div>
+
+          <!-- Row 5: DOB/FoundingDate & Occupation/Representative -->
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              {{ activeTab === 'business' ? 'Ngày hoạt động' : 'Ngày sinh' }}
+            </label>
+            <input *ngIf="activeTab === 'personal'" [(ngModel)]="editData.dateOfBirth" type="date"
+              [disabled]="!isEditing" class="input-brutalist" />
+            <input *ngIf="activeTab === 'business'" [(ngModel)]="editData.foundingDate" type="date"
+              [disabled]="!isEditing" class="input-brutalist" />
+          </div>
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              {{ activeTab === 'business' ? 'Người đại diện' : 'Nghề nghiệp' }}
+            </label>
+            <input *ngIf="activeTab === 'personal'" [(ngModel)]="editData.occupation" [disabled]="!isEditing"
+              class="input-brutalist" placeholder="Đang hoạt động..." />
+            <input *ngIf="activeTab === 'business'" [(ngModel)]="editData.representative" [disabled]="!isEditing"
+              class="input-brutalist" placeholder="Người đại diện pháp luật" />
+          </div>
+
+          <!-- Row 6: Business Field (Business Only) -->
+          <div *ngIf="activeTab === 'business'" style="grid-column: span 2;">
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Ngành nghề kinh doanh
+            </label>
+            <input [(ngModel)]="editData.businessField" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="Ngành nghề kinh doanh chính..." />
+          </div>
+
+          <!-- Row 7: Phone & Email -->
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Số điện thoại
+            </label>
+            <input [(ngModel)]="editData.phoneNumber" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="0123456789" />
+          </div>
+          <div>
+            <label
+              style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+              Email
+            </label>
+            <input [(ngModel)]="editData.email" [disabled]="!isEditing" class="input-brutalist"
+              placeholder="email@example.com" />
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div *ngIf="isEditing"
+          style="display: flex; gap: 16px; margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 3px solid var(--color-neutral-gray);">
+          <button (click)="submitUpdate()" [disabled]="submitting" class="btn-brutalist btn-primary"
+            style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2" style="width: 20px; height: 20px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            {{ submitting ? 'Đang gửi...' : 'Lưu thay đổi' }}
+          </button>
+          <button (click)="toggleEdit()" [disabled]="submitting" class="btn-brutalist btn-secondary"
+            style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2" style="width: 20px; height: 20px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Hủy
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!result && !loading && !error" style="padding: var(--space-3xl) 0; text-align: center;">
+        <div style="opacity: 0.2; margin-bottom: 20px;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--color-dark-text)"
+            stroke-width="1.5" style="width: 80px; height: 80px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <p style="font-size: 18px; font-weight: 600; color: var(--color-light-text); margin-bottom: 8px;">Chưa có kết
+          quả</p>
+        <p style="font-size: 14px; color: var(--color-light-text);">Nhập mã số thuế hoặc CCCD để bắt đầu tra cứu
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

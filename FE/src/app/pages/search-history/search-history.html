@@ -1,0 +1,68 @@
+<div style="padding: var(--space-xl); background: var(--color-bg-light); min-height: 100vh;">
+  <div class="container-brutalist">
+    <div style="margin-bottom: var(--space-xl);">
+      <h2 style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+        Lịch sử tra cứu
+      </h2>
+      <p style="font-size: 16px; color: var(--color-light-text);">Xem lại các lần tra cứu của bạn</p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="card-brutalist" style="text-align: center; padding: var(--space-2xl);">
+      <div style="font-size: 48px; margin-bottom: 16px;">⏳</div>
+      <div style="font-size: 18px; font-weight: 600; color: var(--color-light-text);">Đang tải lịch sử...</div>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error"
+      style="padding: var(--space-md); background: #FFE5E5; border: 3px solid #FF4444; border-radius: var(--radius-md); color: #FF4444; font-weight: 600; box-shadow: var(--shadow-sm);">
+      {{ error }}
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="!loading && !error" class="card-brutalist">
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: var(--color-pastel-blue); border-bottom: 3px solid var(--color-black);">
+              <th
+                style="padding: 20px; text-align: left; font-size: 14px; font-weight: 700; color: var(--color-dark-text); text-transform: uppercase; letter-spacing: 0.5px;">
+                Thời gian
+              </th>
+              <th
+                style="padding: 20px; text-align: left; font-size: 14px; font-weight: 700; color: var(--color-dark-text); text-transform: uppercase; letter-spacing: 0.5px;">
+                Nội dung tra cứu
+              </th>
+              <th
+                style="padding: 20px; text-align: left; font-size: 14px; font-weight: 700; color: var(--color-dark-text); text-transform: uppercase; letter-spacing: 0.5px;">
+                Kết quả
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let h of histories"
+              style="border-bottom: 2px solid var(--color-neutral-gray); transition: background 0.2s;"
+              onmouseover="this.style.background='var(--color-pastel-blue)'"
+              onmouseout="this.style.background='transparent'">
+              <td style="padding: 20px; font-size: 14px; color: var(--color-light-text);">
+                {{ h.createdAt | date:'dd/MM/yyyy HH:mm' }}
+              </td>
+              <td style="padding: 20px; font-size: 16px; font-weight: 600; color: var(--color-dark-text);">
+                {{ h.inputText }}
+              </td>
+              <td style="padding: 20px; font-size: 14px; color: var(--color-body-text);">
+                {{ h.resultText }}
+              </td>
+            </tr>
+            <tr *ngIf="histories.length === 0">
+              <td colspan="3"
+                style="padding: var(--space-2xl); text-align: center; color: var(--color-light-text); font-size: 16px;">
+                Bạn chưa có lịch sử tra cứu nào
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

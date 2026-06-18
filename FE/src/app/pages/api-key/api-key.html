@@ -1,0 +1,104 @@
+<div style="padding: var(--space-xl); background: var(--color-bg-light); min-height: 100vh;">
+  <div class="container-brutalist">
+    <div style="margin-bottom: var(--space-xl);">
+      <h2
+        style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+        <div class="icon-box"
+          style="width: 64px; height: 64px; background: var(--color-tech-blue); box-shadow: 6px 6px 0px rgba(0,0,0,0.2);">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"
+            style="width: 32px; height: 32px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+          </svg>
+        </div>
+        API Keys
+      </h2>
+      <p style="font-size: 16px; color: var(--color-light-text); text-align: center;">Quản lý API keys của bạn</p>
+    </div>
+
+    <!-- Create New Key -->
+    <div class="card-brutalist" style="margin-bottom: var(--space-lg);">
+      <h3
+        style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 12px;">
+        <div class="icon-box"
+          style="width: 40px; height: 40px; background: var(--color-pastel-blue); border: 2px solid var(--color-black);">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--color-black)"
+            stroke-width="2.5" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        Tạo API Key mới
+      </h3>
+      <div style="display: flex; gap: 16px;">
+        <input [(ngModel)]="systemName" placeholder="Tên hệ thống" class="input-brutalist" style="flex: 1;" />
+        <button (click)="createKey()" class="btn-brutalist btn-primary"
+          style="display: flex; align-items: center; gap: 8px;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2.5" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Tạo API Key
+        </button>
+      </div>
+    </div>
+
+    <!-- API Keys Table -->
+    <div class="card-brutalist">
+      <h3
+        style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: var(--space-md); padding-bottom: 16px; border-bottom: 3px solid var(--color-neutral-gray); display: flex; align-items: center; gap: 12px;">
+        <div class="icon-box"
+          style="width: 40px; height: 40px; background: var(--color-pastel-blue); border: 2px solid var(--color-black);">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="var(--color-black)"
+            stroke-width="2.5" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+        </div>
+        Danh sách API Keys
+      </h3>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: var(--color-pastel-blue); border-bottom: 3px solid var(--color-black);">
+              <th
+                style="padding: 20px; text-align: left; font-size: 14px; font-weight: 700; color: var(--color-dark-text); text-transform: uppercase; letter-spacing: 0.5px;">
+                Hệ thống
+              </th>
+              <th
+                style="padding: 20px; text-align: left; font-size: 14px; font-weight: 700; color: var(--color-dark-text); text-transform: uppercase; letter-spacing: 0.5px;">
+                API Key
+              </th>
+              <th
+                style="padding: 20px; text-align: left; font-size: 14px; font-weight: 700; color: var(--color-dark-text); text-transform: uppercase; letter-spacing: 0.5px;">
+                Ngày tạo
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let key of apikeys"
+              style="border-bottom: 2px solid var(--color-neutral-gray); transition: background 0.2s;"
+              onmouseover="this.style.background='var(--color-pastel-blue)'"
+              onmouseout="this.style.background='transparent'">
+              <td style="padding: 20px; font-size: 16px; font-weight: 600; color: var(--color-dark-text);">
+                {{ key.systemName }}
+              </td>
+              <td
+                style="padding: 20px; font-size: 14px; font-family: 'Courier New', monospace; color: var(--color-tech-blue); font-weight: 600;">
+                {{ key.apikey }}
+              </td>
+              <td style="padding: 20px; font-size: 14px; color: var(--color-light-text);">
+                {{ key.issuedDate | date:'dd/MM/yyyy HH:mm' }}
+              </td>
+            </tr>
+            <tr *ngIf="!apikeys || apikeys.length === 0">
+              <td colspan="3"
+                style="padding: var(--space-2xl); text-align: center; color: var(--color-light-text); font-size: 16px;">
+                Chưa có API key nào
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

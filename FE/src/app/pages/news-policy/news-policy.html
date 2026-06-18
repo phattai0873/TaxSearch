@@ -1,0 +1,184 @@
+<div style="padding: var(--space-xl); background: var(--color-bg-light); min-height: 100vh;">
+    <div class="container-brutalist">
+        <div style="margin-bottom: var(--space-xl); text-align: center;">
+            <h2
+                style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+                <div class="icon-box"
+                    style="width: 64px; height: 64px; background: var(--color-tech-blue); box-shadow: 6px 6px 0px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; border: 2px solid black;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                        stroke-width="2" style="width: 32px; height: 32px;">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                    </svg>
+                </div>
+                Tài liệu API
+            </h2>
+            <p style="font-size: 16px; color: var(--color-light-text);">Hướng dẫn sử dụng API và công cụ test</p>
+        </div>
+
+        <div class="grid-2" style="gap: var(--space-xl);">
+            <!-- Documentation -->
+            <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                <!-- Authentication -->
+                <div class="card-brutalist">
+                    <h3
+                        style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 12px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="3" style="width: 24px; height: 24px; stroke: var(--color-tech-blue);">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                        </svg>
+                        Xác thực
+                    </h3>
+                    <p style="font-size: 14px; color: var(--color-body-text); margin-bottom: 12px;">
+                        Tất cả API endpoint yêu cầu header:
+                    </p>
+                    <code
+                        style="display: block; background: #1A1A1A; color: #00FF00; padding: 20px; border-radius: var(--radius-sm); font-family: 'Courier New', monospace; font-size: 14px; border: 3px solid var(--color-black); box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.15);">
+            X-API-Key: &lt;your_api_key&gt;
+          </code>
+                </div>
+
+                <!-- Endpoints -->
+                <div class="card-brutalist">
+                    <h3
+                        style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 12px;">
+                        <div class="icon-box"
+                            style="width: 40px; height: 40px; background: var(--color-pastel-blue); border: 2px solid black; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="black"
+                                stroke-width="2" style="width: 20px; height: 20px;">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.072 0 2.063.49 2.7 1.35l2.087 3.45a4.5 4.5 0 01.9 2.7" />
+                            </svg>
+                        </div>
+                        API Endpoints
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="padding-bottom: 20px; border-bottom: 2px solid var(--color-neutral-gray);">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                                <span
+                                    style="background: #00A86B; color: white; font-size: 12px; padding: 6px 12px; border-radius: 6px; font-weight: 700; border: 2px solid var(--color-black);">GET</span>
+                                <code
+                                    style="font-size: 16px; font-weight: 600; color: var(--color-dark-text);">/api/lookup/person</code>
+                            </div>
+                            <p style="font-size: 14px; color: var(--color-light-text); margin-left: 60px;">
+                                Tra cứu cá nhân. Param: <code
+                                    style="background: var(--color-neutral-gray); padding: 2px 8px; border-radius: 4px; font-weight: 600;">id</code>
+                                (CCCD hoặc MST)
+                            </p>
+                        </div>
+
+                        <div style="padding-bottom: 20px; border-bottom: 2px solid var(--color-neutral-gray);">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                                <span
+                                    style="background: #00A86B; color: white; font-size: 12px; padding: 6px 12px; border-radius: 6px; font-weight: 700; border: 2px solid var(--color-black);">GET</span>
+                                <code
+                                    style="font-size: 16px; font-weight: 600; color: var(--color-dark-text);">/api/lookup/business</code>
+                            </div>
+                            <p style="font-size: 14px; color: var(--color-light-text); margin-left: 60px;">
+                                Tra cứu doanh nghiệp. Param: <code
+                                    style="background: var(--color-neutral-gray); padding: 2px 8px; border-radius: 4px; font-weight: 600;">id</code>
+                                (MST)
+                            </p>
+                        </div>
+
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                                <span
+                                    style="background: #00A86B; color: white; font-size: 12px; padding: 6px 12px; border-radius: 6px; font-weight: 700; border: 2px solid var(--color-black);">GET</span>
+                                <code
+                                    style="font-size: 16px; font-weight: 600; color: var(--color-dark-text);">/api/lookup/administrative</code>
+                            </div>
+                            <p style="font-size: 14px; color: var(--color-light-text); margin-left: 60px;">
+                                Tra cứu hành chính. Param: <code
+                                    style="background: var(--color-neutral-gray); padding: 2px 8px; border-radius: 4px; font-weight: 600;">query</code>
+                                (Địa chỉ cũ)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing Tool -->
+            <div class="card-brutalist card-large">
+                <h3
+                    style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 12px;">
+                    <div class="icon-box"
+                        style="width: 40px; height: 40px; background: var(--color-pastel-blue); border: 2px solid black; display: flex; align-items: center; justify-content: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="black"
+                            stroke-width="2" style="width: 20px; height: 20px;">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                        </svg>
+                    </div>
+                    Sandbox Test API
+                </h3>
+
+                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                    <div>
+                        <label
+                            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+                            API Key
+                        </label>
+                        <input [(ngModel)]="apiKey" type="text" placeholder="Nhập API Key..." class="input-brutalist" />
+                    </div>
+
+                    <div>
+                        <label
+                            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+                            Chọn Endpoint
+                        </label>
+                        <select [(ngModel)]="selectedEndpoint" class="input-brutalist" style="cursor: pointer;">
+                            <option value="person">Tra cứu Cá nhân (/person)</option>
+                            <option value="business">Tra cứu Doanh nghiệp (/business)</option>
+                            <option value="administrative">Tra cứu Hành chính (/administrative)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label
+                            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+                            {{ selectedEndpoint === 'administrative' ? 'Nhập địa chỉ' : 'Nhập ID' }}
+                        </label>
+                        <input [(ngModel)]="queryParam" type="text"
+                            [placeholder]="selectedEndpoint === 'administrative' ? 'Ví dụ: Phường Mỹ Phú, TP Cao Lãnh' : 'Ví dụ: 087204001066'"
+                            class="input-brutalist" />
+                    </div>
+
+                    <button (click)="executeTest()" [disabled]="loading || !apiKey || !queryParam"
+                        class="btn-brutalist btn-primary"
+                        style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <svg *ngIf="loading" class="animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                            style="width: 20px; height: 20px;">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                        <svg *ngIf="!loading" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                        </svg>
+                        {{ loading ? 'Đang gửi...' : 'Gửi yêu cầu' }}
+                    </button>
+
+                    <div *ngIf="response" style="margin-top: var(--space-md);">
+                        <label
+                            style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+                            Kết quả JSON
+                        </label>
+                        <div
+                            style="background: #1A1A1A; color: #00FF00; padding: 20px; border-radius: var(--radius-sm); overflow: auto; max-height: 300px; font-family: 'Courier New', monospace; font-size: 12px; border: 3px solid var(--color-black); box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.15);">
+                            <pre>{{ response | json }}</pre>
+                        </div>
+                        <div style="margin-top: 12px; font-size: 12px; color: var(--color-light-text);">
+                            Status: <span [style.color]="status === 200 ? '#00A86B' : '#FF4444'"
+                                style="font-weight: 700;">{{ status }}</span>
+                            | Time: {{ responseTime }}ms
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

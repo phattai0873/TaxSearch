@@ -1,0 +1,77 @@
+<div style="padding: var(--space-xl); background: var(--color-bg-light); min-height: 100vh;">
+  <div class="container-brutalist">
+    <div style="margin-bottom: var(--space-xl);">
+      <h2 style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+        Quản lý API Keys
+      </h2>
+      <p style="font-size: 16px; color: var(--color-light-text);">Quản lý khóa API và quyền truy cập hệ thống</p>
+    </div>
+
+    <div class="card-brutalist" style="padding: 0; overflow: hidden;">
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead style="background: var(--color-pastel-blue); border-bottom: 3px solid var(--color-black);">
+            <tr>
+              <th
+                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                System</th>
+              <th
+                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                API Key</th>
+              <th
+                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                UserId</th>
+              <th
+                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                Trạng thái</th>
+              <th
+                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px;">
+                Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let key of apikeys"
+              style="border-bottom: 2px solid var(--color-neutral-gray); transition: background 0.2s;"
+              onmouseover="this.style.background='var(--color-bg-light)'"
+              onmouseout="this.style.background='transparent'">
+              <td
+                style="padding: 16px 24px; font-weight: 600; color: var(--color-dark-text); border-right: 2px solid var(--color-neutral-gray);">
+                {{ key.systemName }}
+              </td>
+              <td style="padding: 16px 24px; border-right: 2px solid var(--color-neutral-gray);">
+                <div
+                  style="background: var(--color-bg-light); padding: 4px 8px; border-radius: 4px; font-family: monospace; border: 1px solid var(--color-neutral-gray); display: inline-block;">
+                  {{ key.apikey }}
+                </div>
+              </td>
+              <td
+                style="padding: 16px 24px; color: var(--color-body-text); border-right: 2px solid var(--color-neutral-gray);">
+                {{ key.userId }}
+              </td>
+              <td style="padding: 16px 24px; border-right: 2px solid var(--color-neutral-gray);">
+                <span class="badge-brutalist" [class.badge-active]="key.isActive"
+                  [style.background]="key.isActive ? 'var(--color-pastel-blue)' : '#FFEBEE'"
+                  [style.color]="key.isActive ? 'var(--color-tech-blue)' : '#B71C1C'">
+                  {{ key.isActive ? 'Hoạt động' : 'Vô hiệu hóa' }}
+                </span>
+              </td>
+              <td style="padding: 16px 24px;">
+                <button (click)="toggleApikey(key)" class="btn-brutalist"
+                  [style.background]="key.isActive ? '#FFEBEE' : '#E8F5E9'"
+                  [style.color]="key.isActive ? '#B71C1C' : '#1B5E20'"
+                  style="padding: 8px 16px; font-size: 12px; height: auto;">
+                  {{ key.isActive ? 'Tắt' : 'Bật' }}
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="apikeys.length === 0">
+              <td colspan="5" style="padding: 48px; text-align: center; color: var(--color-light-text);">
+                Chưa có API Key nào
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

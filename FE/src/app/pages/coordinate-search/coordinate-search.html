@@ -1,0 +1,309 @@
+<div style="padding: var(--space-xl); background: var(--color-bg-light); min-height: 100vh;">
+    <div style="max-width: 1400px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: var(--space-xl);">
+            <h2 style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+                Tra Cứu Bản Đồ
+            </h2>
+            <p style="font-size: 16px; color: var(--color-body-text);">Click vào bản đồ để xem thông tin hành chính</p>
+        </div>
+
+        <!-- Coordinate Input -->
+        <div class="card-brutalist" style="margin-bottom: var(--space-xl);">
+            <h3
+                style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 12px;">
+                <div class="icon-box"
+                    style="width: 48px; height: 48px; background: var(--color-tech-blue); box-shadow: 4px 4px 0px rgba(0,0,0,0.2);">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                        stroke-width="2.5" style="width: 24px; height: 24px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                </div>
+                Tìm kiếm theo tọa độ
+            </h3>
+            <div class="grid-3" style="gap: var(--space-md);">
+                <div>
+                    <label
+                        style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2.5" style="width: 16px; height: 16px;">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                        </svg>
+                        Vĩ độ (Latitude)
+                    </label>
+                    <input [(ngModel)]="selectedLat" type="number" step="0.000001" class="input-brutalist"
+                        placeholder="10.762622">
+                </div>
+                <div>
+                    <label
+                        style="display: block; font-size: 14px; font-weight: 600; color: var(--color-body-text); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2.5" style="width: 16px; height: 16px;">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                        </svg>
+                        Kinh độ (Longitude)
+                    </label>
+                    <input [(ngModel)]="selectedLng" type="number" step="0.000001" class="input-brutalist"
+                        placeholder="106.660172">
+                </div>
+                <div style="display: flex; align-items: end;">
+                    <button (click)="searchByCoordinates()" class="btn-brutalist btn-primary"
+                        style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="3" style="width: 20px; height: 20px;">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                        Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map and Info Grid -->
+        <div class="grid-3" style="gap: var(--space-xl);">
+            <!-- Map (2 columns) -->
+            <div style="grid-column: span 2;">
+                <div class="card-brutalist" style="padding: 0; overflow: hidden;">
+                    <div
+                        style="background: var(--color-dark-text); color: white; padding: var(--space-md); border-bottom: 3px solid var(--color-black);">
+                        <h2 style="font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 12px;">
+                            <div class="icon-box"
+                                style="width: 36px; height: 36px; background: var(--color-tech-blue); border: 2px solid white;">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                                    stroke-width="2.5" style="width: 20px; height: 20px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.159.69.159 1.006 0z" />
+                                </svg>
+                            </div>
+                            Bản đồ Việt Nam
+                        </h2>
+                        <p style="font-size: 14px; opacity: 0.8; margin-top: 4px;">Click để xem địa chỉ hành chính</p>
+                    </div>
+                    <div id="map" style="height: 600px; width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- Info Panel (1 column) -->
+            <div>
+                <div class="card-brutalist card-large" style="min-height: 600px;">
+                    <h3
+                        style="font-size: 24px; font-weight: 700; color: var(--color-dark-text); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 12px;">
+                        <div class="icon-box"
+                            style="width: 48px; height: 48px; background: var(--color-pastel-blue); border: 3px solid var(--color-black);">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="var(--color-black)" stroke-width="2.5" style="width: 24px; height: 24px;">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                            </svg>
+                        </div>
+                        Thông tin Vị trí
+                    </h3>
+
+                    <!-- Loading -->
+                    <div *ngIf="loading"
+                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-3xl) 0;">
+                        <div
+                            style="width: 48px; height: 48px; margin: 0 auto 16px; border: 5px solid var(--color-tech-blue); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite;">
+                        </div>
+                        <span style="font-weight: 600; color: var(--color-tech-blue);">Đang tải dữ liệu...</span>
+                    </div>
+
+                    <!-- Location Info -->
+                    <div *ngIf="locationInfo && !loading"
+                        style="display: flex; flex-direction: column; gap: var(--space-md);">
+                        <!-- Coordinates -->
+                        <div
+                            style="background: var(--color-pastel-blue); border: 3px solid var(--color-tech-blue); border-radius: var(--radius-sm); padding: 16px;">
+                            <div
+                                style="font-size: 12px; font-weight: 700; color: var(--color-tech-blue); text-transform: uppercase; margin-bottom: 8px;">
+                                Tọa độ</div>
+                            <div style="font-family: monospace; font-size: 14px; color: var(--color-dark-text);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                    <span>Lat:</span>
+                                    <span style="font-weight: 700;">{{ selectedLat.toFixed(6) }}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Lng:</span>
+                                    <span style="font-weight: 700;">{{ selectedLng.toFixed(6) }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Old Address -->
+                        <div
+                            style="background: var(--color-neutral-gray); border: 3px solid var(--color-black); border-radius: var(--radius-md); padding: var(--space-md);">
+                            <div
+                                style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--color-black);">
+                                <div class="icon-box"
+                                    style="width: 32px; height: 32px; background: var(--color-neutral-gray); border: 2px solid var(--color-black);">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke="var(--color-black)" stroke-width="2.5"
+                                        style="width: 18px; height: 18px;">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                    </svg>
+                                </div>
+                                <h4 style="font-size: 16px; font-weight: 700;">Địa chỉ Cũ</h4>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div>
+                                    <span
+                                        style="font-size: 11px; font-weight: 600; color: var(--color-light-text); text-transform: uppercase;">Phường/Xã</span>
+                                    <p style="font-size: 14px; font-weight: 600; color: var(--color-dark-text);">{{
+                                        locationInfo.oldWardName }}</p>
+                                </div>
+                                <div>
+                                    <span
+                                        style="font-size: 11px; font-weight: 600; color: var(--color-light-text); text-transform: uppercase;">Quận/Huyện</span>
+                                    <p style="font-size: 14px; font-weight: 600; color: var(--color-dark-text);">{{
+                                        locationInfo.oldDistrictName || 'N/A' }}</p>
+                                </div>
+                                <div>
+                                    <span
+                                        style="font-size: 11px; font-weight: 600; color: var(--color-light-text); text-transform: uppercase;">Tỉnh/Thành
+                                        phố</span>
+                                    <p style="font-size: 14px; font-weight: 600; color: var(--color-dark-text);">{{
+                                        locationInfo.oldProvinceName }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div style="text-align: center; margin: 8px 0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="var(--color-tech-blue)" stroke-width="3"
+                                style="width: 32px; height: 32px; margin: 0 auto;">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+                            </svg>
+                        </div>
+
+                        <!-- New Address -->
+                        <div
+                            style="background: var(--color-pastel-blue); border: 4px solid var(--color-tech-blue); border-radius: var(--radius-md); padding: var(--space-md);">
+                            <div
+                                style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 3px solid var(--color-tech-blue);">
+                                <div class="icon-box"
+                                    style="width: 32px; height: 32px; background: var(--color-tech-blue); border: 2px solid var(--color-tech-blue);">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke="white" stroke-width="2.5" style="width: 18px; height: 18px;">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                                    </svg>
+                                </div>
+                                <h4 style="font-size: 16px; font-weight: 700; color: var(--color-tech-blue);">Địa chỉ
+                                    Mới</h4>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div
+                                    style="background: white; padding: 12px; border-radius: var(--radius-sm); border: 2px solid var(--color-tech-blue);">
+                                    <span
+                                        style="font-size: 11px; font-weight: 700; color: var(--color-tech-blue); text-transform: uppercase;">Phường/Xã
+                                        Mới</span>
+                                    <p style="font-size: 16px; font-weight: 700; color: var(--color-dark-text);">{{
+                                        locationInfo.newWardName }}</p>
+                                </div>
+                                <div
+                                    style="background: white; padding: 12px; border-radius: var(--radius-sm); border: 2px solid var(--color-tech-blue);">
+                                    <span
+                                        style="font-size: 11px; font-weight: 700; color: var(--color-tech-blue); text-transform: uppercase;">Tỉnh/Thành
+                                        phố Mới</span>
+                                    <p style="font-size: 16px; font-weight: 700; color: var(--color-dark-text);">{{
+                                        locationInfo.newProvinceName }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Copy Button -->
+                        <button (click)="copyAllAddress()" class="btn-brutalist btn-primary"
+                            style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px;">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                            </svg>
+                            Copy toàn bộ địa chỉ mới
+                        </button>
+                    </div>
+
+                    <!-- Error -->
+                    <div *ngIf="error"
+                        style="padding: var(--space-md); background: #FFE5E5; border: 3px solid #FF4444; border-radius: var(--radius-md); color: #FF4444; font-weight: 600; display: flex; align-items: center; gap: 12px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#FF4444"
+                            stroke-width="2.5" style="width: 24px; height: 24px;">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                        </svg>
+                        <span>{{ error }}</span>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div *ngIf="!locationInfo && !loading && !error"
+                        style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-3xl) 0; text-align: center;">
+                        <div style="opacity: 0.2; margin-bottom: 20px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke="var(--color-dark-text)" stroke-width="1.5" style="width: 80px; height: 80px;">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.159.69.159 1.006 0z" />
+                            </svg>
+                        </div>
+                        <p
+                            style="font-size: 18px; font-weight: 600; color: var(--color-light-text); margin-bottom: 8px;">
+                            Chưa có dữ liệu</p>
+                        <p style="font-size: 14px; color: var(--color-light-text);">Click vào bản đồ để xem thông tin
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="card-brutalist" style="margin-top: var(--space-xl); background: var(--color-pastel-blue);">
+            <div style="display: flex; gap: var(--space-md); align-items: start;">
+                <div class="icon-box-large"
+                    style="background: var(--color-tech-blue); box-shadow: 4px 4px 0px rgba(0,0,0,0.2);">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                        stroke-width="2.5" style="width: 28px; height: 28px;">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                    </svg>
+                </div>
+                <div style="flex: 1;">
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+                        Hướng dẫn sử dụng</h3>
+                    <div class="grid-2" style="gap: 12px;">
+                        <div
+                            style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-body-text);">
+                            <span
+                                style="width: 8px; height: 8px; background: var(--color-tech-blue); border-radius: 50%;"></span>
+                            Click vào khu vực có dân cư trên bản đồ
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-body-text);">
+                            <span
+                                style="width: 8px; height: 8px; background: var(--color-tech-blue); border-radius: 50%;"></span>
+                            Xem địa chỉ cũ → địa chỉ mới (nếu có thay đổi)
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-body-text);">
+                            <span
+                                style="width: 8px; height: 8px; background: var(--color-tech-blue); border-radius: 50%;"></span>
+                            Nhập tọa độ chính xác và click "Tìm kiếm"
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-body-text);">
+                            <span
+                                style="width: 8px; height: 8px; background: var(--color-tech-blue); border-radius: 50%;"></span>
+                            Dữ liệu được cập nhật theo nghị quyết mới nhất
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

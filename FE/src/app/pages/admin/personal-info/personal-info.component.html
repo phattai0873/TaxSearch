@@ -1,0 +1,337 @@
+<div style="padding: var(--space-xl); background: var(--color-bg-light); min-height: 100vh;">
+    <div class="container-brutalist">
+        <div
+            style="margin-bottom: var(--space-xl); display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h2 style="font-size: 40px; font-weight: 700; color: var(--color-dark-text); margin-bottom: 12px;">
+                    Quản lý Thông tin Cá nhân
+                </h2>
+                <p style="font-size: 16px; color: var(--color-light-text);">Danh sách toàn bộ thông tin cá nhân trong hệ
+                    thống</p>
+            </div>
+            <button (click)="exportToExcel()" class="btn-brutalist"
+                style="background: #E8F5E9; color: #1B5E20; display: flex; align-items: center; gap: 8px;">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="2" style="width: 20px; height: 20px;">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                Xuất Excel
+            </button>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid-4" style="margin-bottom: var(--space-xl);">
+            <!-- Card 1: Total -->
+            <div class="stat-card">
+                <div class="icon-box" style="margin-bottom: 20px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                        stroke-width="3" style="width: 24px; height: 24px;">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                </div>
+                <div class="stat-value">{{ data.length }}</div>
+                <div class="stat-label">Tổng số</div>
+            </div>
+
+            <!-- Card 2: With Details -->
+            <div class="stat-card" style="background: #E8F5E9;">
+                <div class="icon-box" style="margin-bottom: 20px; background: #2E7D32;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                        stroke-width="3" style="width: 24px; height: 24px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </div>
+                <div class="stat-value" style="color: #1B5E20;">{{ countWithDetails }}</div>
+                <div class="stat-label">Có thông tin chi tiết</div>
+            </div>
+
+            <!-- Card 3: Missing Details -->
+            <div class="stat-card" style="background: #FFF3E0;">
+                <div class="icon-box" style="margin-bottom: 20px; background: #EF6C00;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                        stroke-width="3" style="width: 24px; height: 24px;">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div class="stat-value" style="color: #E65100;">{{ countMissingDetails }}</div>
+                <div class="stat-label">Chưa đầy đủ</div>
+            </div>
+
+            <!-- Card 4: Has UserId -->
+            <div class="stat-card" style="background: #E3F2FD;">
+                <div class="icon-box" style="margin-bottom: 20px; background: #1565C0;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"
+                        stroke-width="3" style="width: 24px; height: 24px;">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                    </svg>
+                </div>
+                <div class="stat-value" style="color: #0D47A1;">{{ countWithUserId }}</div>
+                <div class="stat-label">Có chủ sở hữu</div>
+            </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="card-brutalist" style="padding: 0; overflow: hidden;">
+            <!-- Table Header -->
+            <div style="padding: 24px; border-bottom: 3px solid var(--color-black); background: var(--color-bg-light);">
+                <h2 style="font-size: 20px; font-weight: 700; color: var(--color-dark-text);">Danh sách</h2>
+            </div>
+
+            <!-- Table Content -->
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="background: var(--color-pastel-blue); border-bottom: 3px solid var(--color-black);">
+                        <tr>
+                            <th
+                                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                                #</th>
+                            <th
+                                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                                Họ Tên</th>
+                            <th
+                                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                                MST</th>
+                            <th
+                                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                                CMND/CCCD</th>
+                            <th
+                                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                                SĐT</th>
+                            <th
+                                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px; border-right: 2px solid var(--color-black);">
+                                Trạng thái</th>
+                            <th
+                                style="padding: 16px 24px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 14px;">
+                                Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of data; let i = index"
+                            style="border-bottom: 2px solid var(--color-neutral-gray); transition: background 0.2s;"
+                            onmouseover="this.style.background='var(--color-bg-light)'"
+                            onmouseout="this.style.background='transparent'">
+                            <td
+                                style="padding: 16px 24px; font-weight: 600; color: var(--color-light-text); border-right: 2px solid var(--color-neutral-gray);">
+                                {{ i + 1 }}</td>
+                            <td style="padding: 16px 24px; border-right: 2px solid var(--color-neutral-gray);">
+                                <div style="font-weight: 700; color: var(--color-dark-text);">{{ item.fullName }}</div>
+                                <div style="font-size: 12px; color: var(--color-light-text);">{{ item.email || 'Chưa có
+                                    email' }}</div>
+                            </td>
+                            <td
+                                style="padding: 16px 24px; font-family: monospace; color: var(--color-tech-blue); font-weight: 700; border-right: 2px solid var(--color-neutral-gray);">
+                                {{ item.taxId }}
+                            </td>
+                            <td
+                                style="padding: 16px 24px; font-family: monospace; color: var(--color-body-text); border-right: 2px solid var(--color-neutral-gray);">
+                                {{ item.idnumber }}
+                            </td>
+                            <td
+                                style="padding: 16px 24px; color: var(--color-body-text); border-right: 2px solid var(--color-neutral-gray);">
+                                {{ item.phoneNumber || 'N/A' }}
+                            </td>
+                            <td style="padding: 16px 24px; border-right: 2px solid var(--color-neutral-gray);">
+                                <span *ngIf="item.phoneNumber && item.email" class="badge-brutalist"
+                                    style="background: #E8F5E9; color: #1B5E20;">
+                                    Đầy đủ
+                                </span>
+                                <span *ngIf="!item.phoneNumber || !item.email" class="badge-brutalist"
+                                    style="background: #FFF3E0; color: #E65100;">
+                                    Chưa đủ
+                                </span>
+                            </td>
+                            <td style="padding: 16px 24px;">
+                                <button (click)="editItem(item)" class="btn-brutalist btn-primary"
+                                    style="padding: 8px 16px; font-size: 14px;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                                    </svg>
+                                    Chi tiết
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="data.length === 0 && !loading">
+                            <td colspan="7" style="padding: 48px; text-align: center; color: var(--color-light-text);">
+                                Chưa có dữ liệu
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Loading State -->
+            <div *ngIf="loading" style="padding: 48px; text-align: center;">
+                <span style="font-weight: 600; font-size: 18px;">Đang tải dữ liệu...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Edit -->
+<div *ngIf="editingItem" class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()"
+        style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+        <div style="padding: 24px; border-bottom: 3px solid var(--color-black); background: var(--color-pastel-blue);">
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--color-dark-text);">
+                Cập nhật thông tin: {{ editingItem.fullName }}
+            </h3>
+            <p style="font-size: 14px; color: var(--color-light-text); margin-top: 8px;">
+                MST: {{ editingItem.taxId }} | CCCD: {{ editingItem.idnumber }}
+            </p>
+        </div>
+
+        <div style="padding: 24px;">
+            <div class="grid-2" style="gap: 16px;">
+                <!-- Họ tên -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Họ
+                        và tên</label>
+                    <input [(ngModel)]="editingItem.fullName" class="input-brutalist" />
+                </div>
+                <!-- Nghề nghiệp -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Nghề
+                        nghiệp</label>
+                    <input [(ngModel)]="editingItem.occupation" class="input-brutalist"
+                        placeholder="Kỹ sư, Bác sĩ..." />
+                </div>
+                <!-- Ngày sinh -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Ngày
+                        sinh</label>
+                    <input [(ngModel)]="editingItem.dateOfBirth" type="date" class="input-brutalist" />
+                </div>
+                <!-- UserId -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">User
+                        ID (Chủ sở hữu)</label>
+                    <input [(ngModel)]="editingItem.userId" type="number" class="input-brutalist"
+                        placeholder="Để trống nếu không gán" />
+                </div>
+
+                <div
+                    style="grid-column: span 2; margin: 16px 0; padding-top: 16px; border-top: 2px solid var(--color-neutral-gray);">
+                    <h4
+                        style="font-weight: 700; text-transform: uppercase; font-size: 14px; color: var(--color-dark-text);">
+                        Thông tin liên hệ</h4>
+                </div>
+
+                <!-- SĐT -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Số
+                        điện thoại</label>
+                    <input [(ngModel)]="editingItem.phoneNumber" class="input-brutalist" placeholder="0901234567" />
+                </div>
+                <!-- Email -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Email</label>
+                    <input [(ngModel)]="editingItem.email" type="email" class="input-brutalist"
+                        placeholder="email@example.com" />
+                </div>
+
+                <div
+                    style="grid-column: span 2; margin: 16px 0; padding-top: 16px; border-top: 2px solid var(--color-neutral-gray);">
+                    <h4
+                        style="font-weight: 700; text-transform: uppercase; font-size: 14px; color: var(--color-dark-text);">
+                        Địa chỉ chi tiết</h4>
+                </div>
+
+                <!-- Số nhà -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Số
+                        nhà</label>
+                    <input [(ngModel)]="editingItem.houseNumber" class="input-brutalist" placeholder="123, Tổ 4..." />
+                </div>
+                <!-- Đường -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Đường</label>
+                    <input [(ngModel)]="editingItem.street" class="input-brutalist"
+                        placeholder="Nguyễn Huệ, Lê Lợi..." />
+                </div>
+                <!-- Phường/Xã -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Phường/Xã</label>
+                    <input [(ngModel)]="editingItem.ward" class="input-brutalist"
+                        placeholder="Phường 1, Xã An Phú..." />
+                </div>
+                <!-- Quận/Huyện -->
+                <div>
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Quận/Huyện</label>
+                    <input [(ngModel)]="editingItem.district" class="input-brutalist"
+                        placeholder="Quận 1, Huyện Củ Chi..." />
+                </div>
+                <!-- Tỉnh/TP -->
+                <div style="grid-column: span 2;">
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Tỉnh/Thành
+                        phố</label>
+                    <input [(ngModel)]="editingItem.province" class="input-brutalist"
+                        placeholder="TP. Hồ Chí Minh, Đồng Tháp..." />
+                </div>
+                <!-- Địa chỉ đầy đủ -->
+                <div style="grid-column: span 2;">
+                    <label
+                        style="display: block; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-size: 12px;">Địa
+                        chỉ đầy đủ</label>
+                    <textarea [(ngModel)]="editingItem.address" class="input-brutalist" rows="2"
+                        placeholder="Địa chỉ chi tiết..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="padding: 24px; border-top: 3px solid var(--color-black); background: var(--color-bg-light); display: flex; gap: 16px; justify-content: flex-end;">
+            <button (click)="closeModal()" [disabled]="submitting" class="btn-brutalist" style="background: white;">
+                Hủy
+            </button>
+            <button (click)="saveEdit()" [disabled]="submitting" class="btn-brutalist btn-primary">
+                {{ submitting ? 'Đang lưu...' : 'Lưu thay đổi' }}
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    .modal-content {
+        background: white;
+        border: 3px solid var(--color-black);
+        border-radius: var(--radius-md);
+        box-shadow: 12px 12px 0 var(--color-black);
+        width: 100%;
+    }
+
+    textarea.input-brutalist {
+        resize: vertical;
+        min-height: 60px;
+    }
+</style>
